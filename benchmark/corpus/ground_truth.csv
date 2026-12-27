@@ -1,0 +1,37 @@
+clip_id,filename,category,expected_intent,is_urgent,reference_text,voice
+REQ_01,REQ_01.wav,mix_request,volume_up,false,"Poproszę więcej mojego wokalu w odsłuchu, bo ledwo siebie słyszę na scenie.",pl-PL-MarekNeural
+REQ_02,REQ_02.wav,mix_request,volume_up,false,Możesz podnieść stopę i werbel w moim monitorze o kilka decybeli?,pl-PL-ZofiaNeural
+REQ_03,REQ_03.wav,mix_request,volume_up,false,Daj mi głośniej klik i metronom w uszach przed następnym kawałkiem.,pl-PL-MarekNeural
+REQ_04,REQ_04.wav,mix_request,volume_down,false,"Gitara elektryczna jest trochę za głośno w moim uchu, przyciszyć ją proszę.",pl-PL-ZofiaNeural
+REQ_05,REQ_05.wav,mix_request,volume_down,false,"Ścisz lekko klawisze i chórki na moim odsłuchu, bo przykrywają bas.",pl-PL-MarekNeural
+REQ_06,REQ_06.wav,mix_request,volume_down,false,"Ujmij trochę perkusji z mojego monitora, teraz gra zdecydowanie za mocno.",pl-PL-ZofiaNeural
+REQ_07,REQ_07.wav,mix_request,eq_high_cut,false,"Wokal strasznie syczy i kłuje w uszach, podetnij górę na tym torze.",pl-PL-MarekNeural
+REQ_08,REQ_08.wav,mix_request,eq_high_cut,false,Gitara akustyczna brzmi za ostro i za jasno w moim odsłuchu.,pl-PL-ZofiaNeural
+REQ_09,REQ_09.wav,mix_request,eq_low_cut,false,"Mój wokal mocno muli i buczy w uchu, przydałoby się wyczyścić pasmo.",pl-PL-MarekNeural
+REQ_10,REQ_10.wav,mix_request,eq_low_cut,false,"Zdejmij dół na wokalu głównym, bo strasznie buczy w odsłuchu.",pl-PL-ZofiaNeural
+REQ_11,REQ_11.wav,mix_request,reverb_add,false,Daj delikatny pogłos i lekki reverb na mój wokal główny w uchu.,pl-PL-MarekNeural
+REQ_12,REQ_12.wav,mix_request,mute_or_cut,false,"Wyłącz całkowicie klawisze w moim odsłuchu, nie chcę ich teraz słyszeć.",pl-PL-ZofiaNeural
+URG_01,URG_01.wav,urgent_alert,volume_down,true,"Uwaga, mój odsłuch strasznie sprzęga i piszczy, ścisz to natychmiast!",pl-PL-MarekNeural
+URG_02,URG_02.wav,urgent_alert,mute_or_cut,true,"Wokal drugi ma potężne sprzężenie, zmutuj ten mikrofon szybko!",pl-PL-ZofiaNeural
+URG_03,URG_03.wav,urgent_alert,volume_down,true,"Zaraz ogłuchnę od tej gitary, bolą uszy, zdejmij ją pilnie!",pl-PL-MarekNeural
+URG_04,URG_04.wav,urgent_alert,info,true,Na torze basowym słychać mocny przester i wszystko strasznie trzeszczy!,pl-PL-ZofiaNeural
+URG_05,URG_05.wav,urgent_alert,mute_or_cut,true,"Mikrofon perkusisty piszczy i sprzęga na scenie, odłącz go natychmiast!",pl-PL-MarekNeural
+URG_06,URG_06.wav,urgent_alert,foh_check,true,"Janek, pilne! Zerwało stream i enkoder gubi klatki, sprawdź to szybko!",pl-PL-ZofiaNeural
+URG_07,URG_07.wav,urgent_alert,foh_check,true,"Janku, zacięło obraz w aplikacji i bitrate spadł, pilnie sprawdź transmisję!",pl-PL-MarekNeural
+URG_08,URG_08.wav,urgent_alert,foh_check,true,"Uwaga, na sumie i na FOH jest ostry przester, reagujcie natychmiast!",pl-PL-ZofiaNeural
+URG_09,URG_09.wav,urgent_alert,volume_up,true,"Pilne, zupełnie nie słyszę klika w uchu, pogłośnij metronom szybko!",pl-PL-MarekNeural
+URG_10,URG_10.wav,urgent_alert,info,true,"Słychać głośne sprzężenie w odsłuchu monitorowym, ratuj sytuację pilnie!",pl-PL-ZofiaNeural
+NEG_01,NEG_01.wav,negative_control,info,false,"Kamera jeden, przygotuj szeroki plan na całą scenę przed refrenem.",pl-PL-ZofiaNeural
+NEG_02,NEG_02.wav,negative_control,info,false,"Kamera dwa, powolny najazd na gitarzystę, wchodzisz na antenę za trzy sekundy.",pl-PL-MarekNeural
+NEG_03,NEG_03.wav,negative_control,info,false,"Kamera trzy, złap reakcję publiczności pod barierkami i trzymaj kadr.",pl-PL-ZofiaNeural
+NEG_04,NEG_04.wav,negative_control,info,false,"Kamera cztery, ostrość na perkusistę, bardzo ładne ujęcie, trzymamy dalej.",pl-PL-MarekNeural
+NEG_05,NEG_05.wav,negative_control,info,false,"Światła, w następnym utworze przechodzimy na ciepłe niebieskie kontry z tyłu.",pl-PL-ZofiaNeural
+NEG_06,NEG_06.wav,negative_control,info,false,"Dzięki chłopaki, ten numer poszedł dzisiaj rewelacyjnie, świetna energia na sali.",pl-PL-MarekNeural
+NEG_07,NEG_07.wav,negative_control,info,false,"Za dwie minuty zaczynamy bis, wszyscy gotowi na swoich stanowiskach.",pl-PL-ZofiaNeural
+NEG_08,NEG_08.wav,negative_control,info,false,"Kamera pięć, przejdź lekko w lewo, bo statyw zasłania twarz wokalistki.",pl-PL-MarekNeural
+NEG_09,NEG_09.wav,negative_control,info,false,"Kamera sześć, ładny detal na dłonie pianisty, zaraz na ciebie potnę.",pl-PL-ZofiaNeural
+NEG_10,NEG_10.wav,negative_control,info,false,"Pogoda na zewnątrz się poprawiła, więc po koncercie sprawnie spakujemy sprzęt.",pl-PL-MarekNeural
+NEG_11,NEG_11.wav,negative_control,info,false,"Kamera siedem, kran jedzie powoli w górę na finałowy akord piosenki.",pl-PL-ZofiaNeural
+NEG_12,NEG_12.wav,negative_control,info,false,"Super robota ekipa, wszystko idzie dokładnie według rozpiski czasowej.",pl-PL-MarekNeural
+NEG_13,NEG_13.wav,negative_control,info,false,"Techniczni na zapleczu, przynieście proszę zapasową wodę na prawą stronę sceny.",pl-PL-ZofiaNeural
+NEG_14,NEG_14.wav,negative_control,info,false,"Kamera dwa, daj mi szeroki kadr na publiczność jak tylko wygaszą reflektory.",pl-PL-MarekNeural

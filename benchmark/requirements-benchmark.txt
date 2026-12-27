@@ -1,0 +1,8 @@
+# Isolated benchmark dependencies for reproducible offline WAV-replay evaluation
+# (Separate from root requirements.txt to keep production app frozen)
+faster-whisper>=1.1.0
+numpy>=1.26.0
+pydantic>=2.7.0
+jiwer>=3.0.4
+matplotlib>=3.9.0
+edge-tts>=7.0.0

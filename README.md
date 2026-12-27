@@ -39,9 +39,33 @@ flowchart LR
         F --> UI["macOS Desktop App<br/>& Live /tablet View"]
     end
 
+    subgraph Bench["Reproducible Offline Benchmark (benchmark/ + Docker)"]
+        WAV["36-Clip Polish WAV Corpus<br/>(16 kHz mono · 12 Req / 10 Urg / 14 Neg)"] --> EV["evaluate.py<br/>(4 Whisper Tiers + Frozen IntentAnalyzer)"]
+        EV --> OUT["WER · CER · Macro-F1 · FAR<br/>P50/P95 Latency · Pareto Chart"]
+    end
 ```
 
 ---
+
+## Empirical Benchmark Results (Apple M4 Pro)
+
+To quantify the real-time latency–accuracy trade-off without cloud dependencies, the isolated harness in [`benchmark/`](benchmark/) replays a controlled **36-clip Polish audio corpus** (`16 kHz` mono WAV, mean duration `4.96 s`: 12 monitor mix requests, 10 urgent acoustic/stream alerts, 14 negative-control stage/camera banter clips) across four `faster-whisper` CPU `int8` tiers (`8` threads, `beam_size=1`, `vad_filter=True`).
+
+![Latency–Accuracy Pareto Frontier](benchmark/results/pareto_latency_vs_accuracy.png)
+
+| Model (`int8`) | WER (%) | CER (%) | Intent Macro-F1 | Urgent Recall (%) | False Alarm Rate (%) | P50 Latency (ms) | P95 Latency (ms) | Mean RTF |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `base` | 20.41 | 5.04 | 0.9003 | 100.0 | 7.1 | 244.1 | 263.2 | 0.050 |
+| **`small` (Pareto Sweet Spot)** | **10.08** | **3.16** | **0.9290** | **100.0** | **7.1** | **710.8** | **741.7** | **0.144** |
+| `medium` | 3.62 | 1.80 | 0.9290 | 100.0 | 7.1 | 1966.6 | 2032.3 | 0.399 |
+| `large-v3-turbo` | 3.36 | 1.76 | 0.9290 | 100.0 | 7.1 | 2517.0 | 2546.5 | 0.510 |
+
+*0% WER Oracle ceiling of `src/intent_analyzer.py` on ground-truth transcripts: Macro-F1 = `0.9290`, Urgent Recall = `100.0%`, False Alarm Rate = `7.1%` (1/14).*
+
+### Key Engineering Takeaways
+1. **Sub-second sweet spot (`small`):** `small` hits the exact 0% WER Oracle intent ceiling (`Macro-F1 = 0.9290`, `100% Urgent Recall`) at **741.7 ms P95** (`<1000 ms` live budget) — **3.4× faster** than `large-v3-turbo` (`2546.5 ms`).
+2. **Transcript readability vs. intent utility:** `medium` and `large-v3-turbo` cut WER down to `3.62%` / `3.36%` for cleaner full-text reading on `/tablet`, at the cost of >2 s P95 latency and zero additional intent-classification gain.
+3. **Actionable error analysis ([`benchmark/results/error_analysis.md`](benchmark/results/error_analysis.md)):** Separating ASR errors from rule-engine limits exposed two concrete rule improvements independent of Whisper — regex precedence (`zdejmij` matching `volume_down` before `eq_low_cut`'s `zdejmij dół`) and camera-intercom lexical ambiguity (`"daj mi szeroki kadr"` causing the sole 1/14 false alarm).
 
 ---
 
@@ -79,6 +103,14 @@ Starts an isolated test instance (`config_test.yaml`) on `http://localhost:8001`
 # Unit tests (9/9 intent & engine lifecycle checks)
 PYTHONPATH=. python tests/test_engine.py
 
+# Native offline benchmark (replays the 36 Polish WAV clips in benchmark/corpus/wav/)
+pip install -r benchmark/requirements-benchmark.txt
+python benchmark/evaluate.py
+
+# Or fully containerized via Docker
+docker build -f benchmark/Dockerfile -t ai-live-monitor-benchmark .
+docker run --rm -v "$(pwd)/benchmark/results:/app/benchmark/results" ai-live-monitor-benchmark
+```
 
 ---
 
@@ -95,6 +127,7 @@ ai-live-monitor-assistant/
 │   └── server.py              # FastAPI REST API + WebSocket server (FOH & /tablet)
 ├── static/                    # Pure-black OLED FOH console (/) & mobile companion UI (/tablet)
 ├── tests/                     # Unit tests for intent parsing and audio engine routing
+├── benchmark/                 # Isolated 36-clip Polish WAV corpus, evaluate.py, Docker & Pareto chart
 ├── desktop_app.py             # Native macOS WKWebView desktop wrapper (Concert Mode)
 ├── build_mac_app.py           # macOS .app bundle builder (arm64 launcher + ICNS icon + codesign)
 ├── run.py / run_test.py       # Concert (:8000) and Test (:8001) entrypoints
@@ -110,6 +143,7 @@ ai-live-monitor-assistant/
 - **Wielokanałowy nasłuch na żywo (CoreAudio / `sounddevice`):** równoległe przechwytywanie wielu fizycznych wejść miksera (np. Midas MR18) z miernikami VU, bramką VAD i deduplikacją wejść sprzętowych.
 - **Lokalne polskie STT (`faster-whisper` CPU `int8`) + `IntentAnalyzer`:** natychmiastowa transkrypcja mowy bez internetu oraz wykrywanie intencji (`+dB`, `-dB`, EQ, reverb, wyciszenie, alerty `PILNE` jak sprzężenia/przester/gubienie klatek).
 - **Minimalistyczny interfejs OLED (`#000000`) + widok `/tablet`:** natywna aplikacja na macOS (`desktop_app.py` / `build_mac_app.py`) z synchronizacją WebSocket dla tabletu w sieci lokalnej oraz osobny tryb testowy z symulatorem interkomu (`run_test.py`, port `8001`).
+- **Powtarzalny benchmark offline (`benchmark/`):** w pełni odizolowany zestaw testowy na 36 polskich klipach WAV (16 kHz mono) potwierdzający, że model `small` osiąga **741.7 ms P95** (<1 s), **100% Urgent Recall** oraz pełny sufit `Intent Macro-F1 = 0.9290` (3.4× szybciej niż `large-v3-turbo`).
 
 ---
 
