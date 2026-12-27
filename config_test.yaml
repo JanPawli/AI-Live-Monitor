@@ -1,0 +1,68 @@
+server:
+  host: 0.0.0.0
+  port: 8001
+  title: AI Live Monitor [TEST]
+stage:
+  default_device: Mikrofon (MacBook Pro)
+  channels:
+  - id: 1
+    name: JANEK
+    role: Administrator Streama (Lokalny Mic)
+    hardware_channel: 1
+    color: '#00d4ff'
+    active: true
+  - id: 2
+    name: BOGUSIA
+    role: Realizator Transmisji • Interkom
+    hardware_channel: 2
+    color: '#ec4899'
+    active: true
+  - id: 3
+    name: KAMERA 1
+    role: Kamerzysta 1 • Szeroki Plan
+    hardware_channel: 3
+    color: '#3b82f6'
+    active: true
+  - id: 4
+    name: KAMERA 2
+    role: Kamerzysta 2 • Scena Lewa
+    hardware_channel: 4
+    color: '#8b5cf6'
+    active: true
+  - id: 5
+    name: KAMERA 3
+    role: Kamerzysta 3 • Scena Prawa
+    hardware_channel: 5
+    color: '#10b981'
+    active: true
+  - id: 6
+    name: KAMERA 4
+    role: Kamerzysta 4 • Zbliżenia
+    hardware_channel: 6
+    color: '#f59e0b'
+    active: true
+  - id: 7
+    name: KAMERA 5
+    role: Kamerzysta 5 • Kran
+    hardware_channel: 7
+    color: '#ef4444'
+    active: true
+  - id: 8
+    name: KAMERA 6
+    role: Kamerzysta 6 • Gimbal
+    hardware_channel: 8
+    color: '#06b6d4'
+    active: true
+  - id: 9
+    name: KAMERA 7
+    role: Kamerzysta 7 • Publika / Backstage
+    hardware_channel: 9
+    color: '#a855f7'
+    active: true
+engine:
+  mode: test
+  default_priority: normal
+  whisper_model: large-v3-turbo
+  whisper_language: pl
+  vad_threshold_db: -38.0
+  intercom_auto: true
